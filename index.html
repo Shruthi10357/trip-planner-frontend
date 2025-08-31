@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ Traveon - AI Tourist Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+  font-family:'Montserrat', sans-serif; 
+  min-height:100vh; 
+  background: black; 
+  color:#fff;
+  overflow-x:hidden;
+}
+a {text-decoration:none;}
+
+/* Electrifying Background */
+body::before {
+  content:""; position:fixed; top:0; left:0; width:100%; height:100%;
+  background: radial-gradient(circle at 20% 30%, #ff00ff55, transparent 60%),
+              radial-gradient(circle at 80% 70%, #00ffff55, transparent 60%),
+              linear-gradient(135deg, #111, #000);
+  z-index:-2;
+}
+body::after {
+  content:""; position:fixed; top:0; left:0; width:100%; height:100%;
+  background: url("https://www.transparenttextures.com/patterns/dark-mosaic.png");
+  mix-blend-mode: overlay;
+  opacity:0.3; z-index:-1;
+  animation: electricMove 10s infinite linear;
+}
+@keyframes electricMove {
+  from{background-position:0 0;}
+  to{background-position:1000px 1000px;}
+}
+
+/* Header */
+header {display:flex; justify-content:space-between; align-items:center; padding:20px 50px; background:rgba(0,0,0,0.6); backdrop-filter:blur(10px); position:fixed; width:100%; top:0; z-index:100;}
+header h1 {color:#0ff; font-size:28px; font-weight:700; text-shadow:0 0 15px #0ff;}
+nav a {color:#fff; margin-left:25px; font-weight:500; transition:0.3s;}
+nav a:hover {color:#0ff; text-shadow:0 0 10px #0ff;}
+nav a#aiAssistant {border:1px solid #0ff; padding:6px 14px; border-radius:12px;}
+nav a#aiAssistant:hover {background:#0ff; color:#000;}
+
+/* Homepage */
+#homepage {display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:180px 20px 100px; min-height:100vh;}
+#homepage h2 {color:#fff; font-size:50px; margin-bottom:20px; text-shadow:0 0 15px #ff0;}
+#homepage p {color:#ddd; font-size:22px; margin-bottom:30px;}
+#homepage button {background:linear-gradient(90deg,#ff0,#f0f); color:#000; font-weight:700; border:none; padding:16px 36px; border-radius:20px; font-size:20px; cursor:pointer; transition:0.3s; box-shadow:0 0 20px #ff0;}
+#homepage button:hover {transform:scale(1.08); box-shadow:0 0 30px #f0f;}
+
+/* Trip Planner */
+#tripPlanner {display:none; padding:140px 20px 60px;}
+.hero-right {background:rgba(255,255,255,0.05); border-radius:25px; padding:35px; max-width:700px; margin:0 auto; box-shadow:0 0 25px rgba(0,255,255,0.4);}
+.hero-right form label {display:block; margin-bottom:15px; font-weight:500; font-family:'Roboto', sans-serif;}
+.hero-right input, .hero-right select {width:100%; padding:12px; border-radius:15px; border:1px solid #0ff; margin-top:5px; background:#000; color:#fff;}
+.checkbox-label {display:flex; align-items:center; gap:10px;}
+.btn {background: linear-gradient(90deg,#0ff,#ff0); color:#000; border:none; padding:15px 25px; border-radius:15px; font-weight:700; cursor:pointer; width:100%; margin-top:15px; transition:0.3s; box-shadow:0 0 15px #0ff;}
+.btn:hover {transform:scale(1.03); box-shadow:0 0 25px #ff0;}
+
+/* Itinerary */
+.itinerary-section {margin-top:50px; display:flex; flex-direction:column; gap:25px; max-width:800px; margin:50px auto;}
+.itinerary-card {background:rgba(0,0,0,0.6); padding:22px; border-radius:25px; box-shadow:0 0 25px rgba(255,255,0,0.3);}
+.itinerary-card img {width:100%; border-radius:18px; margin-bottom:12px; height:180px; object-fit:cover;}
+.itinerary-card h3 {margin-bottom:10px; color:#0ff;}
+.itinerary-card ul {list-style:none; padding-left:0;}
+ul li.morning::before {content:"☀ "; color:#ff0;}
+ul li.afternoon::before {content:"🍴 "; }
+ul li.evening::before {content:"🌙 "; color:#f0f;}
+
+/* AI Assistant */
+#aiPanel {position:fixed; right:-450px; top:0; width:450px; height:100%; background:rgba(0,0,0,0.95); box-shadow:-4px 0 30px rgba(0,255,255,0.3); transition:0.4s; z-index:1000; display:flex; flex-direction:column;}
+#aiPanel header {padding:20px; font-weight:bold; font-size:22px; border-bottom:1px solid #0ff; display:flex; justify-content:space-between; align-items:center; color:#0ff;}
+#chatArea {flex:1; padding:20px; overflow-y:auto;}
+.chatMsg {margin-bottom:15px; padding:10px 15px; border-radius:15px; max-width:80%;}
+.userMsg {background:#ff0; color:#000; margin-left:auto;}
+.botMsg {background:#0ff; color:#000;}
+.botMsg img {width:100%; margin-top:8px; border-radius:12px;}
+#chatInput {display:flex; padding:12px; border-top:1px solid #0ff;}
+#chatInput input {flex:1; padding:12px; border-radius:12px; border:1px solid #0ff; background:#000; color:#fff;}
+#chatInput button {padding:12px 18px; margin-left:6px; border:none; border-radius:12px; background:#ff0; color:#000; cursor:pointer; transition:0.3s;}
+#chatInput button:hover {background:#0ff; color:#000;}
+
+/* Footer */
+footer {background: rgba(0,0,0,0.7); text-align:center; padding:18px; color:#0ff; margin-top:50px; text-shadow:0 0 10px #0ff;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ Traveon</h1>
+<nav>
+<a href="#" id="aiAssistant">🤖 AI Assistant</a>
+<a href="#homepage">Home</a>
+<a href="#tripPlanner">Planner</a>
+</nav>
+</header>
+
+<!-- Homepage -->
+<section id="homepage">
+<h2>Electrify Your Travel ⚡</h2>
+<p>Personalized itineraries, budgets, dream trips, eco-mode, companions, guidance & more.</p>
+<button id="generateTripBtn">Start Planning</button>
+</section>
+
+<!-- Trip Planner -->
+<section id="tripPlanner">
+<div class="hero-right card">
+<form id="tripForm">
+<label>Destination:<input type="text" id="destination" placeholder="Goa, Kerala, Kashmir..." required></label>
+<label>Budget (INR):<input type="number" id="budget" placeholder="60000" required></label>
+<label>Duration (days):<input type="number" id="duration" placeholder="5" required></label>
+<label>Companion:
+<select id="companion">
+<option value="Foodie">Foodie Guide</option>
+<option value="History">History Expert</option>
+<option value="Adventure">Adventure Buddy</option>
+<option value="Shopping">Shopping Guide</option>
+<option value="Wellness">Wellness Guru</option>
+<option value="Nature">Nature Lover</option>
+</select></label>
+<label class="checkbox-label"><input type="checkbox" id="sustainable"> Sustainability Mode 🌱</label>
+<button type="submit" class="btn">Generate Itinerary</button>
+</form>
+</div>
+<section id="itinerarySection" class="itinerary-section"></section>
+<div id="extraSection" class="itinerary-section"></div>
+</section>
+
+<!-- AI Assistant -->
+<div id="aiPanel">
+<header>AI Assistant <span id="closeAI">✖</span></header>
+<div id="chatArea"></div>
+<div id="chatInput">
+<input type="text" id="userInput" placeholder="Ask me about food, weather, best time, safety...">
+<button id="sendBtn">Send</button>
+</div>
+</div>
+
+<footer>
+<p>© 2025 ⚡ Traveon | Your AI Tourist Guide</p>
+</footer>
+
+<script>
+const stateInfo = {
+  "Goa": {budget:30000, bestTime:"Nov - Feb", highlights:["Baga Beach","Fort Aguada","Nightlife"], img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+  "Kerala": {budget:40000, bestTime:"Aug - Mar", highlights:["Alleppey Backwaters","Munnar Hills","Onam Fest"], img:"https://images.unsplash.com/photo-1508614999368-9260051291ea"},
+  "Himachal": {budget:45000, bestTime:"Apr - Jun, Oct", highlights:["Manali","Shimla","Dharamshala"], img:"https://images.unsplash.com/photo-1501785888041-af3ef285b470"},
+  "Rajasthan": {budget:50000, bestTime:"Nov - Mar", highlights:["Jaipur Forts","Udaipur Lakes","Jaisalmer Desert"], img:"https://images.unsplash.com/photo-1524492449090-03894d7dc99e"},
+  "Kashmir": {budget:60000, bestTime:"Apr - Oct", highlights:["Dal Lake","Gulmarg","Pahalgam"], img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"},
+  "Meghalaya": {budget:35000, bestTime:"Oct - Apr", highlights:["Living Root Bridges","Cherrapunji","Shillong"], img:"https://images.unsplash.com/photo-1603354350317-6d8f6b3b5f26"}
+};
+
+document.getElementById('generateTripBtn').addEventListener('click', function(){
+  document.getElementById('homepage').style.display='none';
+  document.getElementById('tripPlanner').style.display='block';
+});
+
+document.getElementById('tripForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const destination = document.getElementById('destination').value.trim();
+  const budget = Number(document.getElementById('budget').value);
+  const days = Number(document.getElementById('duration').value);
+  const companion = document.getElementById('companion').value;
+  const sustainable = document.getElementById('sustainable').checked;
+
+  const itinerarySection = document.getElementById('itinerarySection');
+  itinerarySection.innerHTML = "";
+
+  const usd = Math.round(budget/83);
+  const dailyBudget = Math.round(budget/days);
+
+  let info = stateInfo[destination] || null;
+
+  for(let i=1;i<=days;i++){
+    const card = document.createElement('div');
+    card.classList.add('itinerary-card');
+    let imgUrl = info ? info.img : `https://source.unsplash.com/800x400/?${destination},travel,day${i}`;
+    card.innerHTML = `
+      <h3>Day ${i} in ${destination}</h3>
+      <img src="${imgUrl}" alt="Day ${i}">
+      <div><strong>Companion:</strong> ${companion}</div>
+      <div><strong>Daily Budget:</strong> ₹${dailyBudget} (~$${Math.round(dailyBudget/83)})</div>
+      <p>${sustainable ? "🌱 Eco Mode: Use trains, bikes, homestays." : ""}</p>
+      <ul>
+        <li class="morning">Morning: Explore ${info ? info.highlights[(i-1)%info.highlights.length] : "local attractions"} with ${companion}</li>
+        <li class="afternoon">Afternoon: Street food & culture</li>
+        <li class="evening">Evening: Leisure & shopping</li>
+      </ul>`;
+    itinerarySection.appendChild(card);
+  }
+
+  const extra = document.getElementById('extraSection');
+  extra.innerHTML = `<h2 style="text-align:center;color:#ff0;">✨ Guidance Sheet ✨</h2>`;
+  if(info){
+    extra.innerHTML += `
+      <div class="itinerary-card">
+        <h3>${destination} Travel Guidance</h3>
+        <p><strong>Best Time:</strong> ${info.bestTime}</p>
+        <p><strong>Estimated Budget:</strong> ₹${info.budget} (~$${Math.round(info.budget/83)})</p>
+        <p><strong>Highlights:</strong> ${info.highlights.join(", ")}</p>
+        <p><strong>Emergency Contacts:</strong> Police 100 | Ambulance 102 | Tourism Helpline 1363</p>
+      </div>`;
+  }
+});
+
+// AI Assistant
+const aiPanel=document.getElementById('aiPanel');
+document.getElementById('aiAssistant').addEventListener('click',()=>aiPanel.style.right='0');
+document.getElementById('closeAI').addEventListener('click',()=>aiPanel.style.right='-450px');
+const chatArea=document.getElementById('chatArea');
+const userInput=document.getElementById('userInput');
+const sendBtn=document.getElementById('sendBtn');
+
+function addMessage(text,type,img=null){
+  const div=document.createElement('div');
+  div.classList.add('chatMsg',type==='user'?'userMsg':'botMsg');
+  div.textContent=text;
+  if(img){ const i=document.createElement('img'); i.src=img; div.appendChild(i);}
+  chatArea.appendChild(div);
+  chatArea.scrollTop=chatArea.scrollHeight;
+}
+
+sendBtn.addEventListener('click',()=>{
+  const msg=userInput.value.trim();
+  if(msg==="") return;
+  addMessage(msg,'user');
+  userInput.value='';
+  setTimeout(()=>{
+    if(msg.toLowerCase().includes("food")){
+      addMessage("Try local street food & signature dishes! 🍲",'bot',"https://source.unsplash.com/400x200/?food,travel");
+    } else if(msg.toLowerCase().includes("weather")){
+      addMessage("Weather Tip 🌤: Carry light cotton in summer, jackets in winter.",'bot');
+    } else if(msg.toLowerCase().includes("safety")){
+      addMessage("Safety Tip 🚨: Keep emergency numbers handy. Avoid isolated spots late night.",'bot');
+    } else if(msg.toLowerCase().includes("budget")){
+      addMessage("Your budget looks good. Save with trains, buses & homestays.",'bot');
+    } else {
+      addMessage("Hidden gem ✨: Explore offbeat spots locals love!",'bot',"https://source.unsplash.com/400x200/?hidden,travel");
+    }
+  },600);
+}); 
+userInput.addEventListener('keypress',e=>{ if(e.key==='Enter') sendBtn.click();});
+</script>
+</body>
+</html>
